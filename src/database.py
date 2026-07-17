@@ -54,8 +54,8 @@ def get_engine() -> Engine:
         if not table_count:
             # Auto-initialize database on first run if empty (e.g. fresh Streamlit Community Cloud deployment)
             import subprocess
-            from src.config import RAW_DATA_DIR
-            if not (RAW_DATA_DIR / "products.csv").exists():
+            from src.config import RAW_DIR
+            if not (RAW_DIR / "products.csv").exists():
                 subprocess.run([sys.executable, "generate_data.py"], check=True)
             from src.etl import run_etl
             cleaned = run_etl()
